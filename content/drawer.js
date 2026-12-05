@@ -80,8 +80,8 @@
           <div class="t17-export-row">
             <button type="button" class="t17-btn" data-action="dl-excel" disabled>下载 Excel</button>
             <button type="button" class="t17-btn secondary" data-action="dl-csv" disabled>下载 CSV</button>
+            <button type="button" class="t17-btn secondary" data-action="dl-md" disabled>下载 Markdown</button>
             <button type="button" class="t17-btn secondary" data-action="copy-md" disabled>复制 Markdown</button>
-            <button type="button" class="t17-btn secondary" data-action="copy-text" disabled>复制文本</button>
           </div>
         </div>
       </aside>
@@ -196,7 +196,7 @@
       root.querySelector("#t17-stat-alert").textContent = String(state.stats.status_alert || 0);
       root.querySelector("#t17-stat-stale").textContent = String(state.stats.stale_3d || 0);
       const has = state.summary.length > 0;
-      root.querySelectorAll("[data-action='dl-excel'],[data-action='dl-csv'],[data-action='copy-md'],[data-action='copy-text']").forEach((b) => {
+      root.querySelectorAll("[data-action='dl-excel'],[data-action='dl-csv'],[data-action='dl-md'],[data-action='copy-md']").forEach((b) => {
         b.disabled = !has;
       });
       renderTable();
@@ -278,19 +278,17 @@
         Track17Export.downloadCsv(state.summary, state.exceptions);
         toast("CSV 已下载");
       }
+      if (action === "dl-md") {
+        Track17Export.downloadMarkdown(state.summary, state.exceptions);
+        toast("Markdown 已下载");
+      }
       if (action === "copy-md") {
         const ok = await Track17Export.copyText(
           Track17Format.toMarkdown(state.summary, state.exceptions)
         );
         toast(ok ? "Markdown 已复制" : "复制失败");
       }
-      if (action === "copy-text") {
-        const ok = await Track17Export.copyText(
-          Track17Format.toPlainText(state.summary, state.exceptions)
-        );
-        toast(ok ? "文本已复制" : "复制失败");
-      }
-    });
+      });
 
     return {
       open,
