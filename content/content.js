@@ -155,15 +155,18 @@
   function findTrackInput() {
     return (
       document.querySelector("#tracking-search-editor textarea") ||
-      document.querySelector('textarea[placeholder*="40"]')
+      document.querySelector("#yq-tracking-search textarea")
     );
   }
 
   function findTrackButton() {
-    const scope = document.querySelector("#yq-tracking-search") || document;
-    return [...scope.querySelectorAll("button")].find((b) =>
-      /track/i.test((b.innerText || "").trim())
-    );
+    const scope = document.querySelector("#yq-tracking-search");
+    if (!scope) return null;
+    const buttons = [...scope.querySelectorAll("button")];
+    const explicit = buttons.filter((b) => b.getAttribute("type") === "submit");
+    if (explicit.length) return explicit[explicit.length - 1];
+    // 站点没写 type，查询按钮是该区域最后一个
+    return buttons[buttons.length - 1] || null;
   }
 
   async function submitBatchOnPage(batch, opts) {
