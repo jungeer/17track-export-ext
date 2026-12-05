@@ -1,14 +1,15 @@
 #t17-drawer-root {
-  --t17-bg: #0f1419;
-  --t17-panel: #1a2332;
-  --t17-card: #243044;
-  --t17-text: #e7ecf3;
-  --t17-muted: #8b9bb4;
-  --t17-accent: #3d9cf0;
-  --t17-good: #3ecf8e;
-  --t17-warn: #f0b429;
-  --t17-bad: #f07178;
-  --t17-border: #334155;
+  --t17-bg: #f7f7f8;
+  --t17-panel: #ffffff;
+  --t17-card: #ffffff;
+  --t17-text: #18181b;
+  --t17-muted: #71717a;
+  --t17-accent: #2563eb;
+  --t17-accent-soft: #eff6ff;
+  --t17-good: #059669;
+  --t17-warn: #d97706;
+  --t17-bad: #e11d48;
+  --t17-border: #e4e4e7;
   --t17-width: 420px;
   all: initial;
   display: none;
@@ -41,6 +42,32 @@ html.t17-split body {
 #t17-drawer-root * {
   box-sizing: border-box;
   font-family: inherit;
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d8 transparent;
+}
+
+#t17-drawer-root *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+#t17-drawer-root *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#t17-drawer-root *::-webkit-scrollbar-thumb {
+  background-color: #d4d4d8;
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+#t17-drawer-root *::-webkit-scrollbar-thumb:hover {
+  background-color: #a1a1aa;
+}
+
+#t17-drawer-root *::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 #t17-drawer {
@@ -57,9 +84,9 @@ html.t17-split body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 16px;
+  padding: 16px 16px 14px;
   border-bottom: 1px solid var(--t17-border);
-  background: var(--t17-panel);
+  background: #fff;
 }
 
 .t17-header h1 {
@@ -70,13 +97,15 @@ html.t17-split body {
 }
 
 .t17-close {
-  background: transparent;
+  background: #f4f4f5;
   border: 0;
-  color: var(--t17-muted);
-  font-size: 20px;
+  color: #3f3f46;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 18px;
   cursor: pointer;
   line-height: 1;
-  padding: 4px 8px;
 }
 
 .t17-body {
@@ -96,13 +125,18 @@ html.t17-split body {
   width: 100%;
   min-height: 110px;
   resize: vertical;
-  background: var(--t17-card);
+  background: #fff;
   color: var(--t17-text);
-  border: 1px solid var(--t17-border);
-  border-radius: 10px;
+  border: 2px solid var(--t17-border);
+  border-radius: 8px;
   padding: 10px 12px;
   font-size: 13px;
-  line-height: 1.45;
+  line-height: 1.5;
+  outline: none;
+}
+
+.t17-textarea:focus {
+  border-color: #93c5fd;
 }
 
 .t17-meta {
@@ -121,13 +155,13 @@ html.t17-split body {
 .t17-btn {
   appearance: none;
   border: 0;
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 9px 12px;
   font-size: 13px;
   font-weight: 650;
   cursor: pointer;
-  background: var(--t17-accent);
-  color: #041018;
+  background: #18181b;
+  color: #fff;
 }
 
 .t17-btn:disabled {
@@ -136,8 +170,9 @@ html.t17-split body {
 }
 
 .t17-btn.secondary {
-  background: #334155;
+  background: #fff;
   color: var(--t17-text);
+  border: 1px solid var(--t17-border);
 }
 
 .t17-btn.ghost {
@@ -160,8 +195,8 @@ html.t17-split body {
 }
 
 .t17-bar {
-  height: 8px;
-  background: #0b1220;
+  height: 6px;
+  background: #f4f4f5;
   border-radius: 99px;
   overflow: hidden;
 }
@@ -170,7 +205,7 @@ html.t17-split body {
   display: block;
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #2f6fed, #3ecf8e);
+  background: #2563eb;
   transition: width 0.25s ease;
 }
 
@@ -216,7 +251,13 @@ html.t17-split body {
   font-size: 20px;
   font-weight: 700;
   margin-top: 4px;
+  color: var(--t17-text);
 }
+
+.t17-stat.is-summary .v { color: #2563eb; }
+.t17-stat.is-exception .v,
+.t17-stat.is-alert .v { color: #ea580c; }
+.t17-stat.is-stale .v { color: #d97706; }
 
 .t17-tabs {
   display: flex;
@@ -236,9 +277,10 @@ html.t17-split body {
 }
 
 .t17-tab.active {
-  color: var(--t17-text);
-  border-color: var(--t17-accent);
-  background: #1e3a5f;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+  background: var(--t17-accent-soft);
+  font-weight: 650;
 }
 
 .t17-table-wrap {
@@ -267,9 +309,13 @@ html.t17-split body {
 .t17-table th {
   position: sticky;
   top: 0;
-  background: #152033;
+  background: #fafafa;
   color: var(--t17-muted);
   font-weight: 600;
+}
+
+.t17-table tbody tr:hover td {
+  background: #fafafa;
 }
 
 .t17-export-row {
@@ -282,11 +328,12 @@ html.t17-split body {
 .t17-toast {
   display: none;
   margin: 0 16px 12px;
-  background: #152033;
+  background: #fff;
   color: var(--t17-text);
   border: 1px solid var(--t17-border);
+  box-shadow: 0 8px 24px rgba(24, 24, 27, 0.08);
   padding: 8px 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: 12px;
 }
 

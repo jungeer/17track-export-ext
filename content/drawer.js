@@ -60,10 +60,10 @@
           </div>
 
           <div class="t17-stats">
-            <div class="t17-stat"><div class="k">汇总</div><div class="v" id="t17-stat-summary">0</div></div>
-            <div class="t17-stat"><div class="k">异常</div><div class="v" id="t17-stat-exception">0</div></div>
-            <div class="t17-stat"><div class="k">状态异常</div><div class="v" id="t17-stat-alert">0</div></div>
-            <div class="t17-stat"><div class="k">近3天无更新</div><div class="v" id="t17-stat-stale">0</div></div>
+            <div class="t17-stat is-summary"><div class="k">汇总</div><div class="v" id="t17-stat-summary">0</div></div>
+            <div class="t17-stat is-exception"><div class="k">异常</div><div class="v" id="t17-stat-exception">0</div></div>
+            <div class="t17-stat is-alert"><div class="k">状态异常</div><div class="v" id="t17-stat-alert">0</div></div>
+            <div class="t17-stat is-stale"><div class="k">近3天无更新</div><div class="v" id="t17-stat-stale">0</div></div>
           </div>
 
           <div class="t17-tabs">
