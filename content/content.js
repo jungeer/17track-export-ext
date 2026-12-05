@@ -7,7 +7,7 @@
   let batchJob = null; // { batches, index, aborted }
 
   const drawer = Track17Drawer.createDrawer({
-    onStartBatch: (numbers) => startBatchQuery(numbers),
+    onStartBatch: (numbers, raw) => startBatchQuery(numbers, raw),
     onExportPage: () => exportCurrentPage(),
     onRetryBatch: () => retryOrSkip("retry"),
     onSkipBatch: () => retryOrSkip("skip"),
@@ -23,17 +23,16 @@
   }
 
   function restoreInput() {
+    // 输入框里已经有内容时不要覆盖，避免把用户刚粘贴的号码换成旧记录
+    if (drawer.getText && drawer.getText().trim()) return;
+    const apply = (text) => {
+      if (!text || (drawer.getText && drawer.getText().trim())) return;
+      drawer.setText(text);
+    };
     try {
-      const sync = sessionStorage.getItem("t17input");
-      if (sync) drawer.setText(sync);
+      apply(sessionStorage.getItem("t17input"));
     } catch (e) {}
-    chrome.storage.local.get("t17input").then((data) => {
-      if (data && data.t17input) drawer.setText(data.t17input);
-    });
-    chrome.storage.session.get("t17job").then((data) => {
-      const text = data && data.t17job && data.t17job.numbersText;
-      if (text) drawer.setText(text);
-    });
+    chrome.storage.local.get("t17input").then((data) => apply(data && data.t17input));
   }
 
   const openDrawer = drawer.open.bind(drawer);
@@ -327,14 +326,18 @@
     }
   }
 
-  async function startBatchQuery(numbers) {
+  async function startBatchQuery(numbers, raw) {
     const batches = Track17Drawer.chunk(numbers, 40);
+    const numbersText = String(raw == null ? numbers.join("\n") : raw);
+    try {
+      sessionStorage.setItem("t17input", numbersText);
+    } catch (e) {}
+    await new Promise((resolve) => chrome.storage.local.set({ t17input: numbersText }, resolve));
+    drawer.setText(numbersText);
     if (drawer.clearLog) drawer.clearLog();
+    drawer.setText(numbersText);
     drawer.open();
     drawer.setBusy(true);
-    const numbersText = drawer.getText() || numbers.join("\n");
-    rememberInput(numbersText);
-    await new Promise((resolve) => chrome.storage.local.set({ t17input: numbersText }, resolve));
     drawer.appendLog(`共 ${numbers.length} 个，拆成 ${batches.length} 批。查询会刷新页面，刷新后自动继续抓取。`);
     chrome.runtime.sendMessage({ type: "RUN_BATCHES", batches, numbersText }, (resp) => {
       if (chrome.runtime.lastError || !resp || !resp.ok) {
@@ -394,10 +397,7 @@
       (async () => {
         try {
           drawer.open();
-          if (msg.numbersText) {
-            rememberInput(msg.numbersText);
-            drawer.setText(msg.numbersText);
-          }
+          if (msg.numbersText) drawer.setText(msg.numbersText);
           drawer.setBusy(true);
           drawer.appendLog(
             `第 ${(msg.index || 0) + 1}/${msg.total || 1} 批：写入号码并查询（页面刷新后会自动继续）`
@@ -437,10 +437,7 @@
 
     if (msg.type === "SHOW_PARTIAL") {
       drawer.open();
-      if (msg.numbersText) {
-        rememberInput(msg.numbersText);
-        drawer.setText(msg.numbersText);
-      }
+      if (msg.numbersText) drawer.setText(msg.numbersText);
       drawer.setBusy(true);
       showItems(msg.items || [], "本批已抓取，继续下一批");
       sendResponse({ ok: true });
@@ -449,10 +446,7 @@
 
     if (msg.type === "SHOW_DONE") {
       drawer.open();
-      if (msg.numbersText) {
-        rememberInput(msg.numbersText);
-        drawer.setText(msg.numbersText);
-      }
+      if (msg.numbersText) drawer.setText(msg.numbersText);
       showItems(msg.items || [], "全部完成");
       drawer.appendLog("全部分批查询结束", "ok");
       drawer.setBusy(false);

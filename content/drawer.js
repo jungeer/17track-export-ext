@@ -255,12 +255,13 @@
       }
       if (action === "close") close();
       if (action === "start-batch" && handlers.onStartBatch) {
+        const raw = input.value;
         const numbers = updateInputMeta();
         if (!numbers.length) {
           toast("请先粘贴追踪号");
           return;
         }
-        handlers.onStartBatch(numbers);
+        handlers.onStartBatch(numbers, raw);
       }
       if (action === "export-page" && handlers.onExportPage) handlers.onExportPage();
       if (action === "retry-batch" && handlers.onRetryBatch) handlers.onRetryBatch();
