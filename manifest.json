@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "17TRACK 查询导出",
+  "version": "1.0.0",
+  "description": "分批查询 17TRACK 追踪号，导出汇总与异常（Excel / CSV / 复制）",
+  "action": {
+    "default_title": "打开 17TRACK 导出抽屉",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["tabs", "scripting", "storage", "downloads"],
+  "host_permissions": [
+    "https://t.17track.net/*",
+    "https://*.17track.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://t.17track.net/*"],
+      "js": [
+        "vendor/xlsx.mini.min.js",
+        "lib/parse.js",
+        "lib/classify.js",
+        "lib/format.js",
+        "lib/export.js",
+        "content/drawer.js",
+        "content/content.js"
+      ],
+      "css": ["content/drawer.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["vendor/xlsx.mini.min.js"],
+      "matches": ["https://t.17track.net/*"]
+    }
+  ]
+}

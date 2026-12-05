@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body {
+      width: 260px;
+      margin: 0;
+      padding: 14px;
+      font: 13px/1.4 -apple-system, "PingFang SC", sans-serif;
+      background: #0f1419;
+      color: #e7ecf3;
+    }
+    h1 { font-size: 14px; margin: 0 0 8px; }
+    p { margin: 0 0 12px; color: #8b9bb4; font-size: 12px; }
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-weight: 650;
+      cursor: pointer;
+      background: #3d9cf0;
+      color: #041018;
+    }
+    button:disabled { opacity: 0.5; cursor: wait; }
+    #msg { margin-top: 10px; font-size: 12px; color: #f0b429; min-height: 1.2em; white-space: pre-wrap; }
+    #msg.ok { color: #3ecf8e; }
+    #msg.err { color: #f07178; }
+  </style>
+</head>
+<body>
+  <h1>17TRACK 查询导出</h1>
+  <p>点击下方按钮，在 17TRACK 页面打开右侧抽屉。</p>
+  <button id="open" type="button">打开右侧抽屉</button>
+  <div id="msg"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
